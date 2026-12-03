@@ -56,12 +56,14 @@ button.on{background:#2a241c;color:#fffaf0}
 .info{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;font-size:14px}.info h3{margin:0 0 6px;font-size:15px}.info ul{margin:0 0 12px;padding-left:18px;color:var(--mute)}.info p{margin:0 0 4px;color:var(--mute)}.info p b{color:var(--ink)}
 .stops li.leg{font-size:12px;color:var(--mute);padding-left:28px;margin:-2px 0}.stops li.leg::before{content:'↓ '}
 .lb.fac{display:flex;align-items:center;gap:3px;font-size:12px;padding:3px 8px;background:#f2f7fbee;border:1.5px solid #2f6a9a}
+.fb{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-weight:700;text-decoration:none}.fb:hover{text-decoration:underline}
 .legend .credit,.info .credit{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--ink);font-weight:700;font-size:13px}.sw{display:inline-block;width:22px;height:10px;border-radius:4px;margin-right:8px;vertical-align:middle}
 .tabs{display:flex;gap:6px;margin:0 0 16px}.tabs button{flex:1;font-size:14px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.wr{flex:none}
 #bMusic[hidden]{display:none}
 .lb.xm{font-size:13px;border:2.5px solid currentColor;background:#fffaf0;pointer-events:auto;cursor:pointer}
 .nav{display:flex;gap:8px;margin:14px 0 0}.nav button{flex:1}
 .loading{position:absolute;inset:0;display:grid;place-items:center;color:#2a241c;font-weight:700}
+@media(max-width:600px){.lb{font-size:11px;padding:2px 7px;box-shadow:0 1px 3px #0003}.lb.stop{width:26px;height:26px;font-size:13px;border-width:2.5px}.lb.xm{font-size:12px;padding:2px 8px}.lb.xm .nm{display:none}.lb.fac{font-size:10px;padding:2px 6px}.lb.fac svg,.lb.shop svg{width:12px;height:12px}.tools{gap:6px;left:0;bottom:8px;right:0;padding:0 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.tools>*{flex:none}.tools button,.sunc{min-height:40px;font-size:13px;padding:0 12px}.sunc input{width:90px}.title h1{font-size:22px}}
 @media(max-width:820px){body{overflow:auto}.app{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto}.stage{height:62vh}.side{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){.lb{transition:none}}
 </style>
@@ -93,7 +95,7 @@ button.on{background:#2a241c;color:#fffaf0}
     <h2 id="sideH">步行導覽 A → F</h2>
     <p class="sub" id="sideSub">點選站點，地圖會帶你過去看看。全程約 25 分鐘，多為上坡路段。</p>
     <ul class="stops" id="stops"></ul>
-    <section class="info xinfo" id="xInfo" hidden><h3>活動資訊</h3><p>節目流程表、攤位資訊、參加聖誕燈飾票選的家戶，都放在活動網頁。</p><p><a class="evlink" id="evLink" aria-disabled="true">活動網頁（連結待補）</a></p></section>
+    <section class="info xinfo" id="xInfo" hidden><h3>活動資訊</h3><p>節目流程表、攤位資訊、參加聖誕燈飾票選的家戶，都放在活動網頁。</p><p><a class="evlink" id="evLink" href="https://claude.ai/artifact/QB3korDeKxQNuc2pmYUaer">點亮啦里吧 活動網頁 →</a></p></section>
     <div class="nav"><button id="prev">← 上一站</button><button id="next">下一站 →</button></div>
     <div class="legend">
       <h3>圖例</h3>
@@ -115,9 +117,10 @@ button.on{background:#2a241c;color:#fffaf0}
     <section class="info contact">
       <h3>聯絡資訊</h3>
       <p><b>臺東縣大竹高溪生態文化保育協會</b></p>
-      <p>電話：（待補）</p>
-      <p>地址：（待補）</p>
-      <p class="credit">本站由大竹高溪生態文化保育協會 維護管理</p>
+      <p>地址：台東縣達仁鄉台坂村啦里吧部落</p>
+      <p><a class="fb" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E6%9D%B1%E7%B8%A3%E9%81%94%E4%BB%81%E9%84%89%E5%8F%B0%E5%9D%82%E6%9D%91%E5%95%A6%E9%87%8C%E5%90%A7%E9%83%A8%E8%90%BD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 1.8a7.4 7.4 0 00-7.4 7.4c0 5.4 7.4 13 7.4 13s7.4-7.6 7.4-13A7.4 7.4 0 0012 1.8z" fill="#ea4335"/><circle cx="12" cy="9.2" r="2.8" fill="#fff"/></svg>Google 地圖定位</a></p>
+      <p><a class="fb" href="https://www.facebook.com/rarepaq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7H9v2.4h2V19z" fill="#fff"/></svg>協會粉絲專頁</a></p>
+      <p><a class="fb" href="https://line.me/R/ti/p/@410qeqhr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#06c755"/><path d="M12 5.2c-4.1 0-7.4 2.6-7.4 5.9 0 2.9 2.6 5.4 6.2 5.8.2 0 .6.2.6.4l.1 1.1c0 .3.2.4.5.2 1.2-.7 5.4-3.3 6.6-5.4.6-1 .9-1.6.9-2.1 0-3.3-3.3-5.9-7.5-5.9z" fill="#fff"/></svg>官方 LINE：@410qeqhr</a></p>
     </section>
   </aside>
 </div>
@@ -927,7 +930,7 @@ place(EG,'elderGran',-1.18,.42,-1.12,Math.PI/2,'idle');place(EG,'driver',1.3,.62
 
 // ---------- 標籤 ----------
 const lbl=document.getElementById('labels'),labels=[];
-function label(text,[x,z],dy,cls,color){const el=document.createElement('div');el.className='lb '+(cls||'');el.textContent=text;if(color)el.style.color=color;lbl.appendChild(el);
+function label(text,[x,z],dy,cls,color){const el=document.createElement('div');el.className='lb '+(cls||'');el.textContent=text;if(color)el.style.color=color;el.style.display='none';lbl.appendChild(el);
   const l={el,p:new THREE.Vector3(x,H(x,z)+dy,z),cls,mode:cls==='stop'?'tour':cls==='xm'?'xmas':''};labels.push(l);return l}
 const STOPS=[
  {k:'A',c:'#e2231a',at:P(770,425),name:'啦里吧活動中心（文健站）',note:'起點，旁邊就是基督長老教會'},
@@ -949,7 +952,7 @@ const MARKET=[
  {k:'9',c:'#b8860b',at:MPOS.church,dy:14,f:.85,name:'教會聖誕樹燈飾',zone:'基督長老教會',note:'鐘樓與屋簷燈飾、門口聖誕樹'},
  {k:'10',c:'#c8302a',at:MPOS.ahc,dy:6.5,f:.75,name:'文健站聖誕裝飾・成果展',zone:'文健站',note:'文健站的聖誕佈置與成果展'},
  {k:'11',c:'#7a3a9a',at:MPOS.stage,dy:4.4,name:'聖經故事 cosplay',zone:'各活動地點',note:'舞台演出耶穌誕生，聖經人物在各活動地點走動'}];
-MARKET.forEach((s,i)=>{const l=label(s.k+' '+s.name,s.at,s.dy,'xm',s.c);l.el.onclick=()=>go(i)});
+MARKET.forEach((s,i)=>{const l=label(s.k,s.at,s.dy,'xm',s.c);const nm=document.createElement('span');nm.className='nm';nm.textContent=' '+s.name;l.el.appendChild(nm);l.el.onclick=()=>go(i)});
 const NAMES=[['啦里吧活動中心（文健站）',P(770,425),3.6],['基督長老教會',P(738,478),12],['莎勒商店',P(845,450),4.3],['和順商號',P(810,895),4.3],['金輝商號',P(725,1365),4.3],
  ['台東縣達仁鄉 啦里吧集會所',P(293,995),7.5],['銀青共創基地',P(283,1662),6],['大竹高溪協會辦公室',P(625,1250),4],['巴法法龍（頭目）家',CHIEF,4.6],['公布欄',BOARD,3.1],['部落導覽地圖',(()=>{const[cx,cz]=P(770,425),a=-.35;return[cx+2.35*Math.cos(a)+(-3.7)*Math.sin(a),cz-2.35*Math.sin(a)+(-3.7)*Math.cos(a)]})(),3],['全球基督徒禱告殿',P(830,237),4],['拉里吧產業道路',P(140,760),1.5],['拉里吧產業道路',P(970,700),1.5]];
 const SHOP_SVG='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 9l1.6-5h14.8L21 9" fill="#e0533a"/><path d="M3 9h18v1.4a2.6 2.6 0 0 1-4.5 1.8 2.6 2.6 0 0 1-4.5 0 2.6 2.6 0 0 1-4.5 0A2.6 2.6 0 0 1 3 10.4z" fill="#e0533a"/><path d="M7.5 4l-1 5M12 4v5M16.5 4l1 5" stroke="#fff" stroke-width="1.6"/><path d="M5 13v8h14v-8" fill="#fff6e6" stroke="#2a241c" stroke-width="1.4"/><path d="M10 21v-5h4v5" fill="#4a7fd0"/></svg>';
@@ -1017,7 +1020,8 @@ function setMode(m){cardEl.hidden=true;mode=m;LIST=m==='xmas'?MARKET:STOPS;cur=-
   document.getElementById('sideH').textContent=m==='xmas'?'冬季聖誕市集 活動地圖':'步行導覽 A → F';
   document.getElementById('sideSub').textContent=m==='xmas'?'點選活動地點，地圖會帶你過去看看。':'點選站點，地圖會帶你過去看看。';
   if(m==='xmas'&&!nightT)bNight.onclick();flyTo(views.all.p,views.all.t)}
-mTour.onclick=()=>{setMode('tour');music.stop()};mXmas.onclick=()=>{setMode('xmas');if(music.on)music.start()};
+mTour.onclick=()=>{setMode('tour');music.stop()};
+addEventListener('hashchange',()=>{if(location.hash==='#xmas'&&mode!=='xmas')setMode('xmas');if(location.hash==='#tour'&&mode!=='tour'){setMode('tour');music.stop()}});mXmas.onclick=()=>{setMode('xmas');if(music.on)music.start()};
 document.getElementById('bMusic').onclick=()=>{music.on=!music.on;const b=document.getElementById('bMusic');b.textContent=music.on?'♪ 音樂開':'♪ 音樂關';b.setAttribute('aria-pressed',music.on);b.classList.toggle('on',music.on);music.on?music.start():music.stop()};
 // 方向鍵移動視野（Shift＋左右旋轉、Shift＋上下拉近拉遠）
 const keys=new Set();
@@ -1046,9 +1050,22 @@ function loop(now){requestAnimationFrame(loop);
   if(mk.visible)for(const w of walkers)w(now);
   ctl.update();R.render(S,cam);
   const w=stage.clientWidth,h=stage.clientHeight;
-  const camD=cam.position.distanceTo(ctl.target);for(const l of labels){v.copy(l.p).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1&&(!l.mode||l.mode===mode)&&(l.cls!=='fac'||camD<110)&&(l.cls==='stop'||l.cls==='xm'||showN);
-    l.el.style.display=vis?'':'none';if(!vis)continue;
-    const x=(v.x+1)/2*w,y=(1-v.y)/2*h;l.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%)`;l.el.style.zIndex=Math.round((1-v.z)*1e5)}}
+  // 標籤避讓：依重要度排序，互相重疊時只留重要的；手機上拉近才顯示次要標籤
+  const camD=cam.position.distanceTo(ctl.target),phone=w<600,cands=[];
+  for(const l of labels){v.copy(l.p).project(cam);const pr=LPRI(l);
+    let vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05&&(!l.mode||l.mode===mode)&&(l.cls==='stop'||l.cls==='xm'||showN);
+    if(vis&&l.cls==='fac'&&camD>(phone?55:110))vis=false;
+    if(vis&&phone&&pr>=2&&camD>70)vis=false;
+    if(vis&&phone&&pr>=4&&camD>40)vis=false;
+    if(!vis){if(l.on){l.el.style.display='none';l.on=false}continue}
+    cands.push({l,pr,x:(v.x+1)/2*w,y:(1-v.y)/2*h,z:v.z})}
+  cands.sort((a,b)=>a.pr-b.pr||a.z-b.z);const placed=[],M=phone?3:4;
+  for(const c of cands){const l=c.l;if(!l.on){l.el.style.display='';l.on=true}if(!l.w||l.ww!==w){l.w=l.el.offsetWidth;l.h=l.el.offsetHeight;l.ww=w}
+    const rx=c.x-l.w/2,ry=c.y-l.h;let hit=false;for(const p of placed)if(rx<p[2]+M&&rx+l.w+M>p[0]&&ry<p[3]+M&&ry+l.h+M>p[1]){hit=true;break}
+    if(hit){l.el.style.display='none';l.on=false;continue}
+    placed.push([rx,ry,rx+l.w,ry+l.h]);l.el.style.transform=`translate(${c.x}px,${c.y}px) translate(-50%,-100%)`;l.el.style.zIndex=1000-c.pr*100}}
+function LPRI(l){return l.cls==='stop'||l.cls==='xm'?0:l.cls==='shop'||l.cls==='chief'?1:l.cls==='fac'?3:l.cls==='road'||l.cls==='hint'?4:2}
+if(location.hash==='#xmas')setMode('xmas');
 requestAnimationFrame(loop);
 }
 </script>
