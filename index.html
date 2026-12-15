@@ -685,6 +685,7 @@ for(let i=0;i<9;i++){const t=.04+i*.115,p=stC.getPoint(t),tg=stC.getTangent(t),l
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,3.4,6),poleM);pole.position.set(x,y+1.7,z);S.add(pole);
   const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),bulbM);b.position.set(x,y+3.5,z);S.add(b);
   const pl=new THREE.PointLight('#ffcf7a',0,16,1.6);pl.position.set(x,y+3.2,z);S.add(pl);lamps.push(pl)}
+const fenceCaps=[];
 // 西側道路：路邊停車北邊加一盞路燈；銀青共創基地旁的竹圍籬（留出基地入口）
 {const roadW=W('west');
  const segPt=(pts,zT)=>{for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];if((zT-a[1])*(zT-b[1])<=0){const t=(zT-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,b[0]-a[0],b[1]-a[1]]}}};
@@ -694,16 +695,21 @@ for(let i=0;i<9;i++){const t=.04+i*.115,p=stC.getPoint(t),tg=stC.getTangent(t),l
   const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),bulbM);b.position.set(x,y+3.5,z);S.add(b);
   const pl=new THREE.PointLight('#ffcf7a',0,16,1.6);pl.position.set(x,y+3.2,z);S.add(pl);lamps.push(pl)}
  // 照現場照片：粗的舊木柱（約 2.4 公尺一根）＋上下兩條細竹橫桿＋密排細竹直條
- const postM2=new THREE.MeshLambertMaterial({color:'#9a907c',flatShading:true}),bam=new THREE.MeshLambertMaterial({color:'#b8a466'}),node=new THREE.MeshLambertMaterial({color:'#8e7c48'});
+ const postM2=new THREE.MeshLambertMaterial({color:'#b4ada0',flatShading:true}),bam=new THREE.MeshLambertMaterial({color:'#d6b45a'}),node=new THREE.MeshLambertMaterial({color:'#a8883a'}),curbM=new THREE.MeshLambertMaterial({color:'#c9c5ba',flatShading:true}),capM=new THREE.MeshLambertMaterial({color:'#f4f4f0'});
+ fenceCaps.push(capM);
  const postG=new THREE.CylinderGeometry(.11,.13,1.4,7),railG=new THREE.CylinderGeometry(.03,.03,1,5),pickG=new THREE.CylinderGeometry(.02,.02,.78,4);railG.rotateX(Math.PI/2);
  function bambooFence(z0,z1,off){const n=Math.max(1,Math.round(Math.abs(z1-z0)/2.4)),pts=[];
    for(let i=0;i<=n;i++){const[x,z]=side(z0+(z1-z0)*i/n,off),y=H(x,z),hh=1.25+(i%3)*.08;pts.push([x,y,z]);
-     const p=new THREE.Mesh(postG,postM2);p.scale.y=hh/1.4;p.position.set(x,y+hh/2-.05,z);p.rotation.y=i*.7;p.castShadow=true;S.add(p)}
+     const p=new THREE.Mesh(postG,postM2);p.scale.y=hh/1.4;p.position.set(x,y+hh/2-.05,z);p.rotation.y=i*.7;p.castShadow=true;S.add(p);
+     const cap=new THREE.Mesh(new THREE.CylinderGeometry(.16,.12,.07,10),capM);cap.position.set(x,y+hh-.02,z);S.add(cap)}
    for(let i=0;i<n;i++){const[a,b]=[pts[i],pts[i+1]],dx=b[0]-a[0],dz=b[2]-a[2],L=Math.hypot(dx,dz);
      for(const ry of[.2,.98]){const r=new THREE.Mesh(railG,bam);r.scale.z=L;r.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+ry,(a[2]+b[2])/2);r.lookAt(b[0],b[1]+ry,b[2]);r.castShadow=true;S.add(r)}
      const m=Math.max(2,Math.round(L/.32));for(let k=1;k<m;k++){const t=k/m,x=a[0]+dx*t,z=a[2]+dz*t,y=a[1]+(b[1]-a[1])*t;
        const pk=new THREE.Mesh(pickG,bam);pk.position.set(x,y+.59,z);pk.rotation.z=(k%4-1.5)*.03;S.add(pk);
-       if(k%2){const nd=new THREE.Mesh(nodeG,node);nd.position.set(x,y+.6,z);S.add(nd)}}}}
+       if(k%2){const nd=new THREE.Mesh(nodeG,node);nd.position.set(x,y+.6,z);S.add(nd)}}
+     // 柵欄下的水泥矮牆（面向道路那側嵌石塊）
+     const cb=new THREE.Mesh(new THREE.BoxGeometry(.55,.3,L+.3),curbM);cb.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+.08,(a[2]+b[2])/2);cb.lookAt(b[0],(a[1]+b[1])/2+.08,b[2]);cb.receiveShadow=true;S.add(cb);
+     for(let k=0;k<Math.round(L/.45);k++){const t=(k+.5)/Math.round(L/.45),st=new THREE.Mesh(new THREE.DodecahedronGeometry(.12,0),curbM);st.position.set(a[0]+dx*t+(dz/L)*.28*(off<0?1:-1),a[1]+(b[1]-a[1])*t+.05,a[2]+dz*t-(dx/L)*.28*(off<0?1:-1));st.scale.set(1,.7,1.3);st.rotation.y=k;S.add(st)}}}
  const nodeG=new THREE.CylinderGeometry(.026,.026,.025,4);
  const[,bz]=P(283,1662);bambooFence(bz-15,bz-3.5,-1.75);bambooFence(bz+3.5,bz+17,-1.75)}
 const fire=new THREE.PointLight('#ff8a2a',0,22,1.4);{const[x,z]=P(283,1662);fire.position.set(x+1.5,H(x,z)+1.2,z+7);S.add(fire)}
@@ -739,6 +745,7 @@ function applyNight(f){S.background.copy(DAY.bg).lerp(NIGHT.bg,f);S.fog.color.co
    S.background.lerp(new THREE.Color('#f3c9a0'),low*.35*(1-f))}
   bodyM.material.emissive.set('#ffb04a');bodyM.material.emissiveIntensity=.32*f;
   bulbM.color.set('#5a5a5a').lerp(new THREE.Color('#fff1b8'),f);
+  for(const c of fenceCaps){c.emissive.set('#fff4d0');c.emissiveIntensity=1.1*f}
   for(const l of lamps)l.intensity=1.3*f;treeGlow.intensity=mk.visible?1.6*f:0;crossM.emissiveIntensity=1.4*f;crossM.color.set('#9c3a2c').lerp(new THREE.Color('#ff3a2a'),f);crossGlow.intensity=1.6*f;lanternM.emissiveIntensity=.9*f;scrFace.material.color.setHSL(.6+.05*Math.sin(performance.now()/700),.6,.45+.1*Math.sin(performance.now()/300));fire.intensity=(2.2+Math.sin(performance.now()/90)*.4)*f}
 const bNight=document.getElementById('bNight');
 bNight.onclick=()=>{nightT=nightT?0:1;bNight.textContent=nightT?'☀ 白天':'☾ 夜晚';bNight.classList.toggle('on',!!nightT)};
