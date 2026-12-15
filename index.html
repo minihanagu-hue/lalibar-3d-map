@@ -693,15 +693,18 @@ for(let i=0;i<9;i++){const t=.04+i*.115,p=stC.getPoint(t),tg=stC.getTangent(t),l
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,3.4,6),poleM);pole.position.set(x,y+1.7,z);pole.castShadow=true;S.add(pole);
   const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),bulbM);b.position.set(x,y+3.5,z);S.add(b);
   const pl=new THREE.PointLight('#ffcf7a',0,16,1.6);pl.position.set(x,y+3.2,z);S.add(pl);lamps.push(pl)}
- const bam=new THREE.MeshLambertMaterial({color:'#c8b06a',flatShading:true}),node=new THREE.MeshLambertMaterial({color:'#9a8448'}),rope=new THREE.MeshLambertMaterial({color:'#6b5434'});
- const postG=new THREE.CylinderGeometry(.06,.07,1.25,6),nodeG=new THREE.CylinderGeometry(.075,.075,.05,6),railG=new THREE.CylinderGeometry(.045,.045,1,6);railG.rotateX(Math.PI/2);
- function bambooFence(z0,z1,off){const n=Math.max(2,Math.round(Math.abs(z1-z0)/.55)),pts=[];
-   for(let i=0;i<=n;i++){const[x,z]=side(z0+(z1-z0)*i/n,off),y=H(x,z),hh=i%2?1.05:1.25;pts.push([x,y,z]);
-     const p=new THREE.Mesh(postG,bam);p.scale.y=hh/1.25;p.position.set(x,y+hh/2-.05,z);p.castShadow=true;S.add(p);
-     for(const ny of[.35,.75])if(ny<hh){const k=new THREE.Mesh(nodeG,node);k.position.set(x,y+ny,z);S.add(k)}}
-   for(let i=0;i<n;i++){const[a,b]=[pts[i],pts[i+1]];for(const ry of[.45,.9]){const r=new THREE.Mesh(railG,bam),dx=b[0]-a[0],dz=b[2]-a[2],L=Math.hypot(dx,dz);
-     r.scale.z=L+.04;r.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+ry,(a[2]+b[2])/2);r.lookAt(b[0],b[1]+ry,b[2]);r.castShadow=true;S.add(r);
-     const t=new THREE.Mesh(new THREE.TorusGeometry(.07,.02,4,8),rope);t.position.set(a[0],a[1]+ry,a[2]);t.rotation.x=Math.PI/2;S.add(t)}}}
+ // 照現場照片：粗的舊木柱（約 2.4 公尺一根）＋上下兩條細竹橫桿＋密排細竹直條
+ const postM2=new THREE.MeshLambertMaterial({color:'#9a907c',flatShading:true}),bam=new THREE.MeshLambertMaterial({color:'#b8a466'}),node=new THREE.MeshLambertMaterial({color:'#8e7c48'});
+ const postG=new THREE.CylinderGeometry(.11,.13,1.4,7),railG=new THREE.CylinderGeometry(.03,.03,1,5),pickG=new THREE.CylinderGeometry(.02,.02,.78,4);railG.rotateX(Math.PI/2);
+ function bambooFence(z0,z1,off){const n=Math.max(1,Math.round(Math.abs(z1-z0)/2.4)),pts=[];
+   for(let i=0;i<=n;i++){const[x,z]=side(z0+(z1-z0)*i/n,off),y=H(x,z),hh=1.25+(i%3)*.08;pts.push([x,y,z]);
+     const p=new THREE.Mesh(postG,postM2);p.scale.y=hh/1.4;p.position.set(x,y+hh/2-.05,z);p.rotation.y=i*.7;p.castShadow=true;S.add(p)}
+   for(let i=0;i<n;i++){const[a,b]=[pts[i],pts[i+1]],dx=b[0]-a[0],dz=b[2]-a[2],L=Math.hypot(dx,dz);
+     for(const ry of[.2,.98]){const r=new THREE.Mesh(railG,bam);r.scale.z=L;r.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+ry,(a[2]+b[2])/2);r.lookAt(b[0],b[1]+ry,b[2]);r.castShadow=true;S.add(r)}
+     const m=Math.max(2,Math.round(L/.32));for(let k=1;k<m;k++){const t=k/m,x=a[0]+dx*t,z=a[2]+dz*t,y=a[1]+(b[1]-a[1])*t;
+       const pk=new THREE.Mesh(pickG,bam);pk.position.set(x,y+.59,z);pk.rotation.z=(k%4-1.5)*.03;S.add(pk);
+       if(k%2){const nd=new THREE.Mesh(nodeG,node);nd.position.set(x,y+.6,z);S.add(nd)}}}}
+ const nodeG=new THREE.CylinderGeometry(.026,.026,.025,4);
  const[,bz]=P(283,1662);bambooFence(bz-15,bz-3.5,-1.75);bambooFence(bz+3.5,bz+17,-1.75)}
 const fire=new THREE.PointLight('#ff8a2a',0,22,1.4);{const[x,z]=P(283,1662);fire.position.set(x+1.5,H(x,z)+1.2,z+7);S.add(fire)}
 const DAY={bg:new THREE.Color('#cfe3e6'),hs:new THREE.Color('#fff6e0'),hg:new THREE.Color('#3c5a3a'),sun:new THREE.Color('#fff1d6')},
