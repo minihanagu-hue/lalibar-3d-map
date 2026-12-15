@@ -629,10 +629,16 @@ let PADTRI=null;
  const side=(pts,zT,off)=>{const[x,z,dx,dz]=segPt(pts,zT),l=Math.hypot(dx,dz);return[x+dz/l*off,z-dx/l*off]};
  // 水泥地（三角形，靠集會所那側寬、往叉路口收尖）
  const A=side(roadW,16.6,1.45),Bp=side(roadW,27.2,1.45),C=side(roadW,17.2,7.8);
- const tri=[A,Bp,C];PADTRI=tri;const gp=new THREE.BufferGeometry(),vv=[];for(const[x,z]of tri)vv.push(x,H(x,z)+.33,z);gp.setAttribute('position',new THREE.Float32BufferAttribute(vv,3));gp.setIndex([0,2,1]);gp.computeVertexNormals();
+ const tri=[A,Bp,C];PADTRI=tri;
+ // 水泥地切成細格、每個頂點貼著地形高度，才不會浮起來或穿過車子
+ const NS=16,vv=[],ix=[],vid=(i,j)=>i*(NS+1)-i*(i-1)/2+j;
+ for(let i=0;i<=NS;i++)for(let j=0;j<=NS-i;j++){const a=1-(i+j)/NS,b=i/NS,c=j/NS,x=A[0]*a+Bp[0]*b+C[0]*c,z=A[1]*a+Bp[1]*b+C[1]*c;vv.push(x,H(x,z)+.33,z)}
+ for(let i=0;i<NS;i++)for(let j=0;j<NS-i;j++){ix.push(vid(i,j),vid(i,j+1),vid(i+1,j));if(j<NS-i-1)ix.push(vid(i+1,j),vid(i,j+1),vid(i+1,j+1))}
+ const gp=new THREE.BufferGeometry();gp.setAttribute('position',new THREE.Float32BufferAttribute(vv,3));gp.setIndex(ix);gp.computeVertexNormals();
  const pad=new THREE.Mesh(gp,new THREE.MeshLambertMaterial({color:'#c9c6bd',side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3}));pad.receiveShadow=true;S.add(pad);
- for(let k=1;k<4;k++){const t=k/4,p0=[A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t],p1=[p0[0]+(C[0]-p0[0])*(1-t)*.8,p0[1]+(C[1]-p0[1])*(1-t)*.8];
-   const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(p0[0],H(...p0)+.36,p0[1]),new THREE.Vector3(p1[0],H(...p1)+.36,p1[1])]);S.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:'#ffffff'})))}
+ for(let k=1;k<4;k++){const t=k/4,p0=[A[0]+(Bp[0]-A[0])*t,A[1]+(Bp[1]-A[1])*t],p1=[p0[0]+(C[0]-p0[0])*(1-t)*.8,p0[1]+(C[1]-p0[1])*(1-t)*.8],lp=[];
+   for(let q=0;q<=10;q++){const x=p0[0]+(p1[0]-p0[0])*q/10,z=p0[1]+(p1[1]-p0[1])*q/10;lp.push(new THREE.Vector3(x,H(x,z)+.36,z))}
+   S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(lp),new THREE.LineBasicMaterial({color:'#ffffff'})))}
  // 彩繪擋土牆貼圖：排灣族菱形紋（百步蛇）、人像、太陽、陶壺
  const mc=document.createElement('canvas');mc.width=512;mc.height=96;const x=mc.getContext('2d');
  x.fillStyle='#e9d9b4';x.fillRect(0,0,512,96);x.fillStyle='#b8352b';x.fillRect(0,0,512,12);x.fillStyle='#2a2420';x.fillRect(0,84,512,12);
@@ -679,6 +685,24 @@ for(let i=0;i<9;i++){const t=.04+i*.115,p=stC.getPoint(t),tg=stC.getTangent(t),l
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,3.4,6),poleM);pole.position.set(x,y+1.7,z);S.add(pole);
   const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),bulbM);b.position.set(x,y+3.5,z);S.add(b);
   const pl=new THREE.PointLight('#ffcf7a',0,16,1.6);pl.position.set(x,y+3.2,z);S.add(pl);lamps.push(pl)}
+// 西側道路：路邊停車北邊加一盞路燈；銀青共創基地旁的竹圍籬（留出基地入口）
+{const roadW=W('west');
+ const segPt=(pts,zT)=>{for(let i=0;i<pts.length-1;i++){const[a,b]=[pts[i],pts[i+1]];if((zT-a[1])*(zT-b[1])<=0){const t=(zT-a[1])/(b[1]-a[1]);return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,b[0]-a[0],b[1]-a[1]]}}};
+ const side=(zT,off)=>{const[x,z,dx,dz]=segPt(roadW,zT),l=Math.hypot(dx,dz);return[x+dz/l*off,z-dx/l*off]};
+ {const[x,z]=side(28.8,-2.1),y=H(x,z);
+  const pole=new THREE.Mesh(new THREE.CylinderGeometry(.08,.1,3.4,6),poleM);pole.position.set(x,y+1.7,z);pole.castShadow=true;S.add(pole);
+  const b=new THREE.Mesh(new THREE.SphereGeometry(.3,10,8),bulbM);b.position.set(x,y+3.5,z);S.add(b);
+  const pl=new THREE.PointLight('#ffcf7a',0,16,1.6);pl.position.set(x,y+3.2,z);S.add(pl);lamps.push(pl)}
+ const bam=new THREE.MeshLambertMaterial({color:'#c8b06a',flatShading:true}),node=new THREE.MeshLambertMaterial({color:'#9a8448'}),rope=new THREE.MeshLambertMaterial({color:'#6b5434'});
+ const postG=new THREE.CylinderGeometry(.06,.07,1.25,6),nodeG=new THREE.CylinderGeometry(.075,.075,.05,6),railG=new THREE.CylinderGeometry(.045,.045,1,6);railG.rotateX(Math.PI/2);
+ function bambooFence(z0,z1,off){const n=Math.max(2,Math.round(Math.abs(z1-z0)/.55)),pts=[];
+   for(let i=0;i<=n;i++){const[x,z]=side(z0+(z1-z0)*i/n,off),y=H(x,z),hh=i%2?1.05:1.25;pts.push([x,y,z]);
+     const p=new THREE.Mesh(postG,bam);p.scale.y=hh/1.25;p.position.set(x,y+hh/2-.05,z);p.castShadow=true;S.add(p);
+     for(const ny of[.35,.75])if(ny<hh){const k=new THREE.Mesh(nodeG,node);k.position.set(x,y+ny,z);S.add(k)}}
+   for(let i=0;i<n;i++){const[a,b]=[pts[i],pts[i+1]];for(const ry of[.45,.9]){const r=new THREE.Mesh(railG,bam),dx=b[0]-a[0],dz=b[2]-a[2],L=Math.hypot(dx,dz);
+     r.scale.z=L+.04;r.position.set((a[0]+b[0])/2,(a[1]+b[1])/2+ry,(a[2]+b[2])/2);r.lookAt(b[0],b[1]+ry,b[2]);r.castShadow=true;S.add(r);
+     const t=new THREE.Mesh(new THREE.TorusGeometry(.07,.02,4,8),rope);t.position.set(a[0],a[1]+ry,a[2]);t.rotation.x=Math.PI/2;S.add(t)}}}
+ const[,bz]=P(283,1662);bambooFence(bz-15,bz-3.5,-1.75);bambooFence(bz+3.5,bz+17,-1.75)}
 const fire=new THREE.PointLight('#ff8a2a',0,22,1.4);{const[x,z]=P(283,1662);fire.position.set(x+1.5,H(x,z)+1.2,z+7);S.add(fire)}
 const DAY={bg:new THREE.Color('#cfe3e6'),hs:new THREE.Color('#fff6e0'),hg:new THREE.Color('#3c5a3a'),sun:new THREE.Color('#fff1d6')},
       NIGHT={bg:new THREE.Color('#0f1a2c'),hs:new THREE.Color('#6d82b8'),hg:new THREE.Color('#0d1410'),sun:new THREE.Color('#a9bcff')};
