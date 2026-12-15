@@ -166,7 +166,11 @@ function eastMtn(x,z){return 18*Math.exp(-((x-50)**2+(z+12)**2)/(2*24*24))+6*Mat
 // 往禱告山方向（東北）地勢往上升
 function prayerLift(x,z){const t=(x+6.6)*.82-(z+63.9)*.57;return(8*ss(-12,6,t)+12*ss(6,50,t))*ss(15,-35,z)}
 const villH=z=>4.5-z*.035;
-function H(x,z){const d=lineD(x,z,streetW);const w=ss(26,12,d);return rawH(x,z)*(1-w)+villH(z)*w}
+// 集會所北側、西側道路以西：路面與樹林壓低到跟路燈前的路面一樣（約 -3.4），只往下壓不往上抬
+const westPts=W('west');
+function westRoadX(z){for(let i=0;i<westPts.length-1;i++){const[a,b]=[westPts[i],westPts[i+1]];if((z-a[1])*(z-b[1])<=0)return a[0]+(b[0]-a[0])*(z-a[1])/(b[1]-a[1])}return westPts[0][0]}
+function westDip(x,z,h){const m=ss(-56,-38,z)*ss(36,28,z);if(!m)return h;const sd=westRoadX(z)-x,k=m*ss(-4.5,.5,sd);if(!k)return h;const t=-3.4-.05*Math.max(0,sd);return h-k*Math.max(0,h-t)}
+function H(x,z){const d=lineD(x,z,streetW);const w=ss(26,12,d);return westDip(x,z,rawH(x,z))*(1-w)+villH(z)*w}
 
 // ---------- 場景 ----------
 const cv=document.getElementById('c'),stage=document.getElementById('stage');
